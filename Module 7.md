@@ -16,12 +16,53 @@ Else
  
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+
+struct Person
+{
+    char name[20];
+    int age;
+};
+
+int main()
+{
+    struct Person p[10];
+    int n, i;
+
+    printf("Enter number of persons: ");
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+    {
+        printf("\nEnter name: ");
+        scanf("%s", p[i].name);
+
+        printf("Enter age: ");
+        scanf("%d", &p[i].age);
+    }
+
+    printf("\nVaccine Eligibility:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        if(p[i].age > 6)
+            printf("%s - Eligible\n", p[i].name);
+        else
+            printf("%s - Not Eligible\n", p[i].name);
+    }
+
+    return 0;
+}
+```
+
 
 
 Output:
 
-//paste your output here
+<img width="1118" height="515" alt="image" src="https://github.com/user-attachments/assets/0d9b3dfd-92d1-433c-bd12-694c96a40c1f" />
+
 
 
 Result:
@@ -44,15 +85,62 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+
+struct Student
+{
+    char name[20];
+    int age;
+    float marks;
+};
+
+// Passing structure as function argument
+void display(struct Student s)
+{
+    printf("\nStudent Details:\n");
+    printf("Name  : %s\n", s.name);
+    printf("Age   : %d\n", s.age);
+    printf("Marks : %.2f\n", s.marks);
+}
+
+// Returning structure from a function
+struct Student getStudent()
+{
+    struct Student s;
+
+    printf("Enter name: ");
+    scanf("%s", s.name);
+
+    printf("Enter age: ");
+    scanf("%d", &s.age);
+
+    printf("Enter marks: ");
+    scanf("%f", &s.marks);
+
+    return s;
+}
+
+int main()
+{
+    struct Student student;
+
+    student = getStudent();
+
+    display(student);
+
+    return 0;
+}
+```
 
 
 
 
 Output:
 
+<img width="725" height="370" alt="image" src="https://github.com/user-attachments/assets/aa8c09b8-3c4c-46d6-b5b8-adfb09004bbf" />
 
-//paste your output here
 
 
 
@@ -86,7 +174,32 @@ Use scanf to input the file name into the name array.
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    char filename[50];
+    char text[100];
+
+    printf("Enter file name: ");
+    scanf("%s", filename);
+
+    fp = fopen(filename, "w");
+
+    printf("Enter text to write into file: ");
+    scanf(" %[^\n]", text);
+
+    fprintf(fp, "%s", text);
+
+    fclose(fp);
+
+    printf("Data written successfully.");
+
+    return 0;
+}
+```
 
 
 
@@ -94,7 +207,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="780" height="127" alt="image" src="https://github.com/user-attachments/assets/848cbaea-6a89-4d3e-b19b-406f00c4f2a9" />
+
 
 
 
@@ -133,7 +247,39 @@ Use scanf to input the file name into the name array and the number of strings i
  
 Program:
 
-//type your code here
+```
+
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    char filename[50];
+    char text[100];
+
+    printf("Enter file name: ");
+    scanf("%s", filename);
+
+    fp = fopen(filename, "w");
+
+    if(fp == NULL)
+    {
+        printf("File cannot be opened.");
+        return 1;
+    }
+
+    printf("Enter text to insert into file: ");
+    scanf(" %[^\n]", text);
+
+    fprintf(fp, "%s", text);
+
+    fclose(fp);
+
+    printf("Text inserted successfully.");
+
+    return 0;
+}
+```
 
 
 
@@ -141,7 +287,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="835" height="127" alt="image" src="https://github.com/user-attachments/assets/e274efb2-2129-4821-8653-39300e9ee015" />
+
 
 
 
@@ -187,7 +334,40 @@ Algorithm:
 
 Program:
 
-//type your code here
+#include <stdio.h>
+
+struct Student
+{
+    char name[20];
+    int age;
+    int rollno;
+    float marks;
+};
+
+int main()
+{
+    struct Student s;
+
+    printf("Enter student name: ");
+    scanf("%s", s.name);
+
+    printf("Enter age: ");
+    scanf("%d", &s.age);
+
+    printf("Enter roll number: ");
+    scanf("%d", &s.rollno);
+
+    printf("Enter marks: ");
+    scanf("%f", &s.marks);
+
+    printf("\nStudent Details:\n");
+    printf("Name       : %s\n", s.name);
+    printf("Age        : %d\n", s.age);
+    printf("Roll No    : %d\n", s.rollno);
+    printf("Marks      : %.2f\n", s.marks);
+
+    return 0;
+}
 
 
 
@@ -195,7 +375,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="801" height="420" alt="image" src="https://github.com/user-attachments/assets/45dabb79-3dbb-4847-8899-9fb0019a74c2" />
+
 
 
 
